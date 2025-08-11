@@ -1,4 +1,4 @@
-import React, { useEffect,useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom'
 import Sidebar from '../Components/sidebar/sidebar'
 import Topbar from '../Components/Topbar'
@@ -16,16 +16,17 @@ const RootLayout = (props) => {
 
   return (
     <>
-      <div className="container flex max-w-fit">
-        <div className='bg-[#4a5466] h-screen'> <Sidebar className='' selectedTab={props.path} setsideBarstatus={setsideBarstatus}></Sidebar> </div>
+      {/* Fixed Topbar */}
+      <Topbar />
 
-        <div className='w-screen'>
-          <Topbar/>
-          <div className={`p-7 duration-300 ${open ? "ml-80 " : "ml-24"}`}>
-            <Outlet />
-          </div>
-        </div>
-      </div>
+      {/* Fixed Sidebar */}
+      <Sidebar selectedTab={props.path} setsideBarstatus={setsideBarstatus} />
+
+
+      {/* Main Content */}
+      <main className={`p-7 duration-300 ${open ? "ml-80" : "ml-24"}`}>
+        <Outlet />
+      </main>
     </>
   )
 }
